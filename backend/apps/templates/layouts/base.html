@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="apple-touch-icon" sizes="76x76" href="{{ config.ASSETS_ROOT }}/img/apple-icon.png">
+  <link rel="icon" type="image/png" href="{{ config.ASSETS_ROOT }}/img/logo/logo_micro.png">
+
+  <title>
+    NextRis - {% block title %}{% endblock %}
+  </title>
+  
+  <!--     Fonts and icons     -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+  <!-- Nucleo Icons -->
+  <link href="{{ config.ASSETS_ROOT }}/css/nucleo-icons.css" rel="stylesheet" />
+  <link href="{{ config.ASSETS_ROOT }}/css/nucleo-svg.css" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <!-- <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script> -->
+  <link href="{{ config.ASSETS_ROOT }}/css/nucleo-svg.css" rel="stylesheet" />
+  <!-- CSS Files -->
+  <link id="pagestyle" href="{{ config.ASSETS_ROOT }}/css/argon-dashboard.css?v=2.0.4" rel="stylesheet" />
+  <link id="pagestyle" href="{{ config.ASSETS_ROOT }}/css/style.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  
+  <!-- Modern Design System -->
+  <link rel="stylesheet" href="{{ config.ASSETS_ROOT }}/css/modern-background.css" />
+  <link rel="stylesheet" href="{{ config.ASSETS_ROOT }}/css/modern-sidenav.css" />
+
+    <!-- Specific CSS goes HERE -->
+    {% block stylesheets %}{% endblock stylesheets %}
+
+</head>
+<body class="g-sidenav-show bg-bck-degradade d-flex flex-column min-vh-100">
+  
+  <!-- Decoración de fondo moderna -->
+  {% include "includes/background-decoration.html" %}
+  
+  <script>
+    // Asegurar que el sidenav esté siempre visible
+    document.addEventListener('DOMContentLoaded', function() {
+      const body = document.body;
+      // Siempre mostrar el sidenav
+      body.classList.add('g-sidenav-show');
+      body.classList.remove('g-sidenav-hidden');
+    });
+  </script>
+
+  {% block content %}{% endblock content %}
+
+  <!-- ====================================
+       GLOBAL MODAL CONTAINER
+       Este div está FUERA de main-content para evitar problemas de stacking context
+       Bootstrap inserta los backdrops aquí automáticamente
+       Los modales dinámicos también deben ir aquí
+       ==================================== -->
+  <div id="global_modal_container"></div>
+
+  <!-- ====================================
+       MODALS BLOCK
+       Bloque para incluir modales desde páginas específicas
+       Los modales aquí también estarán fuera de main-content
+       ==================================== -->
+  {% block modals %}{% endblock modals %}
+
+  {% include "includes/fixed-plugin.html" %}
+
+  {% include "includes/scripts.html" %}
+
+  <!-- NextRIS Framework - Sistema global de notificaciones y funciones -->
+  <!-- DEBE CARGARSE ANTES de los scripts específicos de cada página -->
+  <script src="{{ config.ASSETS_ROOT }}/js/nrframework.js"></script>
+
+  <!-- Specific JS goes HERE --> 
+  {% block javascripts %}{% endblock javascripts %}
+
+  <script>
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+      var options = {
+        damping: '0.5'
+      }
+      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+  </script>
+
+  <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
+  <script>
+    // Cargar argon-dashboard de manera segura
+    document.addEventListener('DOMContentLoaded', function() {
+      // Pequeña pausa para asegurar que todos los elementos estén listos
+      setTimeout(function() {
+        var script = document.createElement('script');
+        script.src = "{{ config.ASSETS_ROOT }}/js/argon-dashboard.min.js?v=2.0.4";
+        script.onload = function() {
+          console.log('Argon Dashboard loaded successfully');
+        };
+        script.onerror = function() {
+          console.warn('Failed to load Argon Dashboard');
+        };
+        document.head.appendChild(script);
+      }, 100);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %} Admision por cita {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/assets/css/modern-pills.css">
+<link rel="stylesheet" href="/static/assets/css/modern-cards.css">
+<link rel="stylesheet" href="/static/assets/css/modern-header-sheet.css">
+
+<link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.10.0/main.min.css' rel='stylesheet' />
+<style>
+  /* Estilo para el badge de equipo asignado */
+  .badge.bg-success {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    vertical-align: middle;
+  }
+  
+  /* Mejorar visualización de fila preseleccionada */
+  #tabla-equipo-modal tbody tr.fila-seleccionada {
+    background-color: #e3f2fd !important;
+    border-left: 3px solid #2196f3;
+  }
+</style>
+{% endblock stylesheets %} 
+
+{% block content %}
+
+<div class="position-fixed w-100 h-100 top-0 start-0" style="z-index: -1;">
+  <img src="{{ config.ASSETS_ROOT }}/img/hospital.jpg" 
+       style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+  <div class="position-absolute top-0 start-0 w-100 h-100" 
+       style="background: linear-gradient(135deg, #764ba2 0%, #d4d9f7 50%, #ffffff 100%); opacity: 0.85;"></div>
+</div>
+
+      
+  {% include "includes/sidenav.html" %}
+
+  <main class="main-content position-relative border-radius-lg ">
+
+<!-- card de busqueda -->
+      <div class="row mx-2 pt-2">
+        <div class="col-12">
+          <div class="card mb-2 nr-card-1 modern-header-sheet" id="card_buscar">
+            <div class="card-header pb-0 d-flex justify-content-between align-items-center">
+              <h3><i class="fas fa-calendar me-2"></i>Admisionar citas de hoy</h3>
+            </div>
+            <div class="card-body px-3 pt-2 pb-2">
+              <input type="hidden" name="url" id="url">
+              <div class="row g-2">
+                <div class="col-md-3">
+                  <label for="nombre_pat" class="form-label">Nombre Paciente</label>
+                  <input type="text" class="form-control" id="nombre_pat" name="nombre_pat" placeholder="Buscar por nombre">
+                </div>
+                <div class="col-md-3">
+                  <label for="medico_referente" class="form-label">Médico Referente</label>
+                  <input type="text" class="form-control" id="medico_referente" name="medico_referente" placeholder="Buscar por referente">
+                </div>
+                <div class="col-md-3">
+                  <label for="medico_solicitante" class="form-label">Médico Solicitante</label>
+                  <input type="text" class="form-control" id="medico_solicitante" name="medico_solicitante" placeholder="Buscar por solicitante">
+                </div>
+                <div class="col-md-3">
+                  <label for="equipo" class="form-label">Equipo</label>
+                  <input type="text" class="form-control" id="equipo" name="equipo" placeholder="Buscar por equipo">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- FIN card de busqueda -->
+      <div class="row mx-2">
+        <div class="col-12">
+          <div class="card mb-4 shadow" id="card_citas">
+            <div class="card-header pb-0">
+                <div class="row align-items-center">
+                    <div class="col-md-4">
+                        <h6>Citas a admisionar</h6>
+                    </div>
+                    <div class="col-md-8 d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-primary shadow-primary botones_ec" disabled patient-id="" id="b_admisionar_cita">
+              <i class="fa fa-check" aria-hidden="true"></i>
+              Admisionar
+            </button>
+
+            <button type="button" id="eliminar_cita" class="btn btn-primary botones_ec delete_b" disabled patient-id="">
+              <i class="fa fa-trash" aria-hidden="true"></i>
+              Eliminar
+            </button>
+            <button type="button" id="imprimir_lista" class="btn btn-primary botones_ec btn-info" disabled patient-id="">
+              <i class="fa fa-print" aria-hidden="true"></i>
+              Imprimir
+            </button>
+                    </div>
+                </div>
+                
+                
+            </div>
+            <div class="card-body card-tabla-paciente px-0 pt-0 pb-2">
+                <table class="tabla-primary table" id="tabla-citas">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Medico Referente</th>
+                            <th>Examen</th>
+                            <th>Medico Solicitante</th>
+                            <th>Ubicación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div> 
+        </div>
+      </div>
+      </div>
+
+      <div class="row">
+        <div id="calendario-content" class="mt-4" data-id=""></div>
+      </div>
+
+      <!-- Contenedor para notificaciones toast -->
+      <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+      <div class="footer-fixed">
+        {% include "includes/footer.html" %}
+      </div>
+
+    </div>
+    <!-- <script src="{{ config.ASSETS_ROOT }}/js/functions.js"></script> -->
+    
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.7.0/jspdf.plugin.autotable.min.js"></script>
+  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
+  <script src="{{ config.ASSETS_ROOT }}/js/admisionPorCita.js"></script>
+  </main>
+
+{% endblock content %}
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<style>
+  .footer-fixed {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 9999;
+    background: transparent;
+  }
+</style>
+
+{% endblock javascripts %}
+
+{% block modals %}
+  {% include "home/modals/admision_por_cita_modal.html" %}
+{% endblock modals %}

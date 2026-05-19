@@ -1,0 +1,153 @@
+<link rel="stylesheet" href="/static/assets/css/generacion_informe.css">
+
+  <header class="topbar">
+    <div class="avatar">
+      <i class="fa fa-user-circle" aria-hidden="true"></i>
+    </div>
+    <div class="pt-info">
+      <div class="pt-name">[[Nombre del paciente]]</div>
+      <div class="pt-meta"><span class="badge-info">[[AdmNumber]]</span> · DNI 12.345.678 · 10-19-1953 · HC #E14545</div>
+    </div>
+    <div class="crumb">
+
+      <button type="button" class="btn-primary btn-dcm botones_sp" id="b_ver_imagenes" title="Ver Imágenes DICOM">
+          <i class="fas fa-image"></i>
+          <span class="btn-text">DCM</span>
+      </button>
+      <button type="button" class="btn-primary btn-save botones_sp" id="b_guardar_reporte" title="Guardar Reporte">
+          <i class="fa fa-save" aria-hidden="true"></i>
+          <span class="btn-text">Guardar</span>
+      </button>
+
+      <button type="button" class="btn-primary btn-sign botones_sp" id="b_firmar_reporte" title="Firmar Reporte">
+          <i class="fas fa-signature"></i>
+          <span class="btn-text">Firmar</span>
+      </button>
+
+      <button type="button" class="btn-primary btn-pdf botones_sp" id="b_ver_pdf" title="Ver PDF">
+          <i class="far fa-file-pdf"></i>
+          <span class="btn-text">PDF</span>
+      </button>
+      <button type="button" class="btn-primary btn-back botones_sp" id="b_atras_report" title="Volver">
+        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+        <span class="btn-text">Volver</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app">
+  <!-- Sidebar izquierda -->
+  <aside class="side generacion-informe-side generacion-informe-scroll">
+        <!-- Datos del examen -->
+
+      <details class="panel" open>
+        <summary class="panel-header"><span class="panel-title">Datos del examen</span></summary>
+        <div class="panel-body">
+          <label class="field"><label>Estudio</label><p class="sidebar-datos">[[examen]]</p></label>
+          <div class="field grid-two">
+            <div class="field"><label>Fecha</label><p class="sidebar-datos">[[Fecha]]</p></div>
+            <div class="field"><label>Modalidad</label><p class="sidebar-datos">[[modalidad]]</p></div>
+          </div>
+          <div><label>Médico Referente</label><p class="sidebar-datos">[[medico]]</p></div>
+        </div>
+      </details>
+
+      <details class="panel" open>
+        <summary class="panel-header"><span class="panel-title">Datos técnicos</span></summary>
+        <div class="panel-body">
+          <label class="field"><label>Pregunta Clinica</label><p class="sidebar-datos">[[clinical_question]]</p></label>
+          <label class="field"><label>Otros detalles</label><p class="sidebar-datos">[[others_details]]</p></label>
+          <div class="field grid-two">
+            <div class="field"><label>Lateralidad</label><p class="sidebar-datos">[[lateralidad]]</p></div>
+            <div class="field"><label>Stat</label><p class="sidebar-datos">[[stat]]</p></div>
+          </div>
+        </div>
+      </details>
+
+
+      <details class="panel" id="predefinidos" open>
+        <summary class="panel-header"><span class="panel-title">Informes predefinidos</span></summary>
+        <div class="panel-body">
+          <div class="field"><label>Predef Seleccionado</label><p class="sidebar-datos">[[tittle]]</p></div>
+          <button class="btn" id="b_ver_predef" data-bs-toggle="modal" data-bs-target="#predefinedReportsModal">Cambiar plantilla</button>
+        </div>
+      </details>
+
+      <details class="panel" id="historial" open>
+        <summary class="panel-header"><span class="panel-title">Historia clínica</span></summary>
+        <div class="panel-body">
+          <div class="field">
+            <table class="table" id="tabla_historial_estudios" style="width:100%">
+              <tbody>
+                <tr>
+                  <td class="modalidad-col">Rx</td>
+                  <td class="fecha-col">2025-07-15</td>
+                  <td class="accion-col"><button class="btn btn-sm" onclick="alert('Ver estudio 1')">Ver</button></td>
+                </tr>
+                <tr>
+                  <td class="modalidad-col">US</td>
+                  <td class="fecha-col">2025-06-10</td>
+                  <td class="accion-col"><button class="btn btn-sm" onclick="alert('Ver estudio 2')">Ver</button></td>
+                </tr>
+                <tr>
+                  <td class="modalidad-col">TC</td>
+                  <td class="fecha-col">2025-05-02</td>
+                  <td class="accion-col"><button class="btn btn-sm" onclick="alert('Ver estudio 3')">Ver</button></td>
+                </tr>
+              </tbody>
+            </table>
+            </table>
+          </div>
+        </div>
+      </details>
+
+
+    </aside>
+
+    <!-- Área principal -->
+  <section class="main generacion-informe-main generacion-informe-scroll">
+
+      <details class="panel">
+        <summary class="panel-header"><span class="panel-title">Historia Clinica</span></summary>
+        <div class="panel-body">
+          <textarea placeholder="Historia clinica escrita por el técnico..." id="text_historia" disabled class="sidebar-datos">[[history]]</textarea>
+        </div>
+      </details>
+
+      <details class="panel" open>
+        <summary class="panel-header"><span class="panel-title">Técnica de examen</span></summary>
+        <div class="panel-body">
+          <textarea placeholder="Describir técnica, cortes, contraste, etc." id="text_tecnicas">{Val Sub}</textarea>
+        </div>
+      </details>
+
+      <details class="panel" open>
+        <summary class="panel-header"><span class="panel-title">Hallazgos</span></summary>
+        <div class="panel-body">
+          <textarea placeholder="Redacción principal de hallazgos" id="text_findings">{Hallazgos}</textarea>
+        </div>
+      </details>
+
+      <details class="panel" open>
+        <summary class="panel-header"><span class="panel-title">Impresiones</span></summary>
+        <div class="panel-body">
+          <textarea placeholder="BP bien controlada…" id="text_impresiones">{Val Obj}</textarea>
+        </div>
+      </details>
+
+      <details class="panel" open>
+        <summary class="panel-header"><span class="panel-title">Conclusiones</span></summary>
+        <div class="panel-body">
+          <textarea placeholder="Conclusión breve, recomendaciones" id="text_conclusiones">{Indicaciones}</textarea>
+          <!-- <div class="actions" style="margin-top:8px">
+            <button class="btn">Guardar</button>
+            <button class="btn">Generar PDF</button>
+          </div> -->
+        </div>
+      </details>
+    </section>
+    <div id="toastContainer"></div>
+  </main>
+
+  <!-- Modal de informes predefinidos -->
+  {% include "home/modals/informes_predefinidos_modal.html" %}
